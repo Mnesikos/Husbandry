@@ -14,16 +14,11 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class JEIUtils {
-
-
     public static ItemStack getSpawnEgg(EntityType<?> entityType) {
         SpawnEggItem eggItem = SpawnEggItem.byId(entityType);
-        if (eggItem == null) {
-            return ItemStack.EMPTY;
-        }
+        if (eggItem == null) return ItemStack.EMPTY;
         return new ItemStack(eggItem);
     }
-
 
     public static void renderRecipeEntity(Entity entity, GuiGraphics guiGraphics) {
         if (entity == null) return;
@@ -35,9 +30,9 @@ public class JEIUtils {
             AABB box = livingEntity.getHitbox();
             double width = Math.max(box.getXsize(), box.getZsize());
             double height = box.getYsize();
-            double maxDim = Math.max(width, height);
+            double maxDimension = Math.max(width, height);
             float targetScale = 15F;
-            int scale = maxDim > 0.0D ? Math.max(1, (int) Math.round(targetScale / maxDim)) : (int) targetScale;
+            int scale = maxDimension > 0.0D ? Math.max(1, (int) Math.round(targetScale / maxDimension)) : (int) targetScale;
             float yOffset = (float) (height * 0.2D) * -1;
 
             InventoryScreen.renderEntityInInventory(

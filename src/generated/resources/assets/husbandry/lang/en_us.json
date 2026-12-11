@@ -6,6 +6,7 @@
   "block.husbandry.deluxe_trough": "Deluxe Trough",
   "block.husbandry.incubator": "Incubator",
   "block.husbandry.trough": "Trough",
+  "config.jade.plugin_husbandry.animal_info": "Husbandry Animal Info",
   "husbandry.action.cooldown": "%s needs rest...",
   "husbandry.action.hungry": "%s is too hungry to produce milk!",
   "husbandry.action.unhappy": "%s is too unhappy to produce milk!",

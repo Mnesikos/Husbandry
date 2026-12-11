@@ -65,6 +65,7 @@ public class HusbandryLang extends LanguageProvider {
         add("jei.husbandry.pool.roll", " %s%% chance to roll the pool");
         add("jei.husbandry.pool.select", " %s%% chance to be selected");
 
+        add("config.jade.plugin_husbandry.animal_info", "Husbandry Animal Info");
         add("jade.husbandry.affection", "Affection:");
         add("jade.husbandry.peckish", "Peckish");
         add("jade.husbandry.hungry", "Hungry");
