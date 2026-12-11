@@ -23,6 +23,7 @@ public enum HusbandryAnimalComponentProvider implements IEntityComponentProvider
     @Override
     public void appendTooltip(ITooltip iTooltip, EntityAccessor entityAccessor, IPluginConfig iPluginConfig) {
         boolean isEmpty = true;
+        if (!entityAccessor.getEntity().getType().is(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL)) return;
         if (entityAccessor.getServerData().getBoolean("hungry")) {
             iTooltip.add(Component.translatable("jade.husbandry.hungry").withStyle(ChatFormatting.RED));
         } else if (entityAccessor.getServerData().getBoolean("peckish")) {
