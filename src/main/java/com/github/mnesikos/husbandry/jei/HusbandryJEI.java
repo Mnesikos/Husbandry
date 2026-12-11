@@ -45,7 +45,7 @@ public class HusbandryJEI implements IModPlugin {
             Optional<EntityType<?>> entityType = BuiltInRegistries.ENTITY_TYPE.getOptional(entry.getKey().location());
             if (entityType.isEmpty()) continue;
             HusbandryDefinitions definitions = entry.getValue();
-            if (Objects.equals(definitions.milk(), HusbandryDefinitions.Milk.EMPTY)) {
+            if (!Objects.equals(definitions.milk(), HusbandryDefinitions.Milk.EMPTY)) {
                 milkingRecipes.add(new MilkingRecipe(entityType.get(), definitions.milk()));
             }
             if (!definitions.forages().isEmpty()) {
