@@ -5,6 +5,9 @@ import com.github.mnesikos.husbandry.dataattachments.AnimalData;
 import com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes;
 import com.github.mnesikos.husbandry.item.AnimalFeed;
 import com.github.mnesikos.husbandry.item.HusbandryItems;
+import com.github.mnesikos.husbandry.modevents.AnimalFedEvent;
+import com.github.mnesikos.husbandry.modevents.AnimalForagedEvent;
+import com.github.mnesikos.husbandry.modevents.AnimalPetEvent;
 import com.github.mnesikos.husbandry.resources.HusbandryDefinitions;
 import com.github.mnesikos.husbandry.tags.HusbandryTags;
 import net.minecraft.ChatFormatting;
@@ -23,11 +26,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @EventBusSubscriber(modid = Husbandry.MOD_ID)
 public class HusbandryEvents {
@@ -56,7 +61,7 @@ public class HusbandryEvents {
 
                 if (event.getLevel() instanceof ServerLevel serverlevel)
                     serverlevel.sendParticles(particleoptions, target.getX(), target.getY() + target.getBbHeight() * 1.2F, target.getZ(), 1, 0, 0.1, 0, 0.01);
-//                global.giveExperience(server, player, "husbandry", Math.max(10, 20 * hearts));
+                NeoForge.EVENT_BUS.post(new AnimalPetEvent(player, target, target.getData(HusbandryAttachmentTypes.AFFECTION)));
 //                if (!livableArea && !data.clockwork) sendPlayerMessage(player, level, Component.translatable("husbandry.crowded", target.getName()).withStyle(ChatFormatting.RED));
                 if (peckish)
                     player.displayClientMessage(Component.translatable("husbandry.peckish", target.getName()).withStyle(ChatFormatting.GOLD), true);
@@ -93,7 +98,7 @@ public class HusbandryEvents {
                 if (animalFeed != null) {
                     if (AnimalData.isNextDay(day, AnimalData.dayDataInit(day, target, HusbandryAttachmentTypes.DAY_FED))) {
                         if (target instanceof LivingEntity livingEntity) livingEntity.heal(4);
-//                        global.giveExperience(server, player, "husbandry", 20);
+                        NeoForge.EVENT_BUS.post(new AnimalFedEvent(player, target, target.getData(HusbandryAttachmentTypes.AFFECTION)));
                         int affectionMultiplier = /*player.stages.has("animal_whisperer") || data.bribed ? 2 :*/ 1;
 //                        if (player.stages.has("animal_fancy")) affectionMultiplier += 0.5;
                         AnimalData.feed(day, Math.min(animalFeed.handFed() * affectionMultiplier, 100), target);
@@ -130,7 +135,8 @@ public class HusbandryEvents {
 //                    if (plushieModifiers) data.affection = affection + (player.stages.has("animal_whisperer") ? 20 : 10);
 //                    if (resolvedHasQuality && mood >= 160) quality = global.getHusbandryQuality(hearts, mood); // quality > 0 ? `{quality_food:{effects:[],quality:${quality}}}`
                             if (!player.getInventory().add(resolvedItem)) player.drop(resolvedItem, false);
-//                        global.giveExperience(server, player, "husbandry", 60);
+                            // TODO: Update to emit all foraged items instead of just 1 when the rest of the code updates
+                            NeoForge.EVENT_BUS.post(new AnimalForagedEvent(player, target, target.getData(HusbandryAttachmentTypes.AFFECTION), List.of(resolvedItem.copy())));
                             for (int i = 0; i < 3; ++i) {
                                 double d0 = target.getRandom().nextGaussian() * 0.02;
                                 double d1 = target.getRandom().nextGaussian() * 0.02;

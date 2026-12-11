@@ -2,6 +2,8 @@ package com.github.mnesikos.husbandry.item;
 
 import com.github.mnesikos.husbandry.dataattachments.AnimalData;
 import com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes;
+import com.github.mnesikos.husbandry.modevents.AnimalForagedEvent;
+import com.github.mnesikos.husbandry.modevents.AnimalMilkedEvent;
 import com.github.mnesikos.husbandry.resources.HusbandryDefinitions;
 import com.github.mnesikos.husbandry.tags.HusbandryTags;
 import net.minecraft.ChatFormatting;
@@ -15,6 +17,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+
+import java.util.Objects;
 
 public class MilkPailItem extends Item {
     public MilkPailItem(Properties properties) {
@@ -48,7 +53,7 @@ public class MilkPailItem extends Item {
                 }*/
 //                quality > 0 ? `{quality_food:{effects:[],quality:${quality}}}`
                 if (!player.getInventory().add(milkId)) player.drop(milkId, false);
-//                giveExperience(server, player, "husbandry", 30);
+                NeoForge.EVENT_BUS.post(new AnimalMilkedEvent(player, target, target.getData(HusbandryAttachmentTypes.AFFECTION), milkId.copy()));
                 for (int i = 0; i < 3; ++i) {
                     double d0 = target.getRandom().nextGaussian() * 0.02;
                     double d1 = target.getRandom().nextGaussian() * 0.02;
@@ -67,7 +72,7 @@ public class MilkPailItem extends Item {
 
     public boolean canMilk(Player player, LivingEntity target, double day, boolean lostProduce) {
         HusbandryDefinitions.Milk milkDef = HusbandryDefinitions.get(target).milk();
-        if (milkDef == HusbandryDefinitions.Milk.EMPTY) return false;
+        if (Objects.equals(milkDef, HusbandryDefinitions.Milk.EMPTY)) return false;
         boolean dayHasPassed = AnimalData.compareDay(day, AnimalData.dayDataInit(day, target, HusbandryAttachmentTypes.DAY_MILKED), milkDef.cooldown());
 //        if (plushieModifiers) return dayHasPassed;
         boolean hungry = AnimalData.isHungry(day, target);
