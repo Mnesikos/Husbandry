@@ -32,7 +32,7 @@ public class MilkingCategory implements IRecipeCategory<MilkingRecipe> {
     private final Component name;
 
     public MilkingCategory(IGuiHelper guiHelper) {
-        this.background = guiHelper.createDrawable(TEXTURE, 0, 0, 128, 64);
+        this.background = guiHelper.createDrawable(TEXTURE, 0, 0, 128, 58);
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(HusbandryItems.MILK_PAIL.get()));
         this.name = Component.translatable("jei.husbandry.title.milking_category");
     }
@@ -60,11 +60,11 @@ public class MilkingCategory implements IRecipeCategory<MilkingRecipe> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, MilkingRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 0, 64 - 16).addItemStack(recipe.spawnEgg);
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 82, 28).addItemStack(recipe.smallMilk).setStandardSlotBackground().addRichTooltipCallback((view, tooltip) -> {
+        builder.addSlot(RecipeIngredientRole.INPUT, 0, 58 - 16).addItemStack(recipe.spawnEgg);
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 82, 22).addItemStack(recipe.smallMilk).setStandardSlotBackground().addRichTooltipCallback((view, tooltip) -> {
             tooltip.add(Component.translatable("jei.husbandry.affection.milk_sm").withStyle(ChatFormatting.LIGHT_PURPLE));
         });
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 28).addItemStack(recipe.largeMilk).setStandardSlotBackground().addRichTooltipCallback((view, tooltip) -> {
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 22).addItemStack(recipe.largeMilk).setStandardSlotBackground().addRichTooltipCallback((view, tooltip) -> {
             tooltip.add(Component.translatable("jei.husbandry.affection.milk_lg").withStyle(ChatFormatting.LIGHT_PURPLE));
         }).setStandardSlotBackground();
 
@@ -75,14 +75,14 @@ public class MilkingCategory implements IRecipeCategory<MilkingRecipe> {
     public void draw(MilkingRecipe milkingRecipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
         IRecipeCategory.super.draw(milkingRecipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
         renderRecipeEntity(milkingRecipe.getOrCreateEntity((EntityType<? extends LivingEntity>) milkingRecipe.entity), guiGraphics);
-        guiGraphics.drawString(Minecraft.getInstance().font, milkingRecipe.entity.getDescription(), 2, 4, 4210752, false);
+        guiGraphics.drawString(Minecraft.getInstance().font, milkingRecipe.entity.getDescription(), 2, 0, 4210752, false);
         Component text;
         if (milkingRecipe.cooldown == 1) {
             text = Component.translatable("jei.husbandry.cooldown.daily");
         } else {
             text = Component.translatable("jei.husbandry.cooldown", milkingRecipe.cooldown);
         }
-        guiGraphics.drawString(Minecraft.getInstance().font, text, 72, 52, 4210752, false);
+        guiGraphics.drawString(Minecraft.getInstance().font, text, 72, 48, 4210752, false);
 
     }
 

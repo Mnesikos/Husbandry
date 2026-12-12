@@ -33,7 +33,7 @@ public class ForagingCategory implements IRecipeCategory<ForagingRecipe> {
     private final Component name;
 
     public ForagingCategory(IGuiHelper guiHelper) {
-        this.background = guiHelper.createDrawable(TEXTURE, 0, 0, 176, 64);
+        this.background = guiHelper.createDrawable(TEXTURE, 0, 0, 180, 58);
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(Items.EGG));
         this.name = Component.translatable("jei.husbandry.title.foraging_category");
     }
@@ -61,13 +61,15 @@ public class ForagingCategory implements IRecipeCategory<ForagingRecipe> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ForagingRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 0, 64 - 16).addItemStack(recipe.spawnEgg);
+        builder.addSlot(RecipeIngredientRole.INPUT, 0, 58 - 16).addItemStack(recipe.spawnEgg);
         int i = 0;
-        int slotSize = 21;
+        int row = 0;
+        int rowLength = 6;
         for (HusbandryDefinitions.Forage forage : recipe.forages) {
             int forageChance = Math.round(forage.chance() * 100);
             for (ItemStack stack : forage.items()) {
-                builder.addSlot(RecipeIngredientRole.OUTPUT, 70 + (slotSize * i), 30).addItemStack(stack).setStandardSlotBackground().addRichTooltipCallback((view, tooltip) -> {
+                if (i % rowLength == 0) row++;
+                builder.addSlot(RecipeIngredientRole.OUTPUT, (16 * rowLength) + 84 + ((i - (row * rowLength)) * 18), 14 + ((18 * (i / rowLength)))).addItemStack(stack).setStandardSlotBackground().addRichTooltipCallback((view, tooltip) -> {
                     tooltip.add(Component.translatable("jei.husbandry.affection.over", forage.heartsRequired()).withStyle(ChatFormatting.LIGHT_PURPLE));
                     if (forage.items().size() > 1) {
                         tooltip.add(Component.translatable("jei.husbandry.pool").withStyle(ChatFormatting.GOLD));
@@ -89,8 +91,8 @@ public class ForagingCategory implements IRecipeCategory<ForagingRecipe> {
     public void draw(ForagingRecipe foragingRecipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
         IRecipeCategory.super.draw(foragingRecipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
         renderRecipeEntity(foragingRecipe.getOrCreateEntity((EntityType<? extends LivingEntity>) foragingRecipe.entity), guiGraphics);
-        guiGraphics.drawString(Minecraft.getInstance().font, foragingRecipe.entity.getDescription(), 2, 4, 4210752, false);
-        guiGraphics.drawString(Minecraft.getInstance().font, Component.translatable("jei.husbandry.hover"), 52, 54, 4210752, false);
+        guiGraphics.drawString(Minecraft.getInstance().font, foragingRecipe.entity.getDescription(), 2, 0, 4210752, false);
+        guiGraphics.drawString(Minecraft.getInstance().font, Component.translatable("jei.husbandry.hover"), 52, 50, 4210752, false);
 
     }
 
