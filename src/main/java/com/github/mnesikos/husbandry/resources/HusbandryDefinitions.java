@@ -1,17 +1,16 @@
 package com.github.mnesikos.husbandry.resources;
 
-import com.github.mnesikos.husbandry.Husbandry;
 import com.github.mnesikos.husbandry.item.HusbandryItems;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -22,8 +21,10 @@ import net.minecraft.world.item.Items;
 import java.util.List;
 import java.util.Optional;
 
+import static com.github.mnesikos.husbandry.Husbandry.loc;
+
 public record HusbandryDefinitions(List<Forage> forages, Milk milk) {
-    public static final ResourceKey<Registry<HusbandryDefinitions>> KEY = ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(Husbandry.MOD_ID, "definitions"));
+    public static final ResourceKey<Registry<HusbandryDefinitions>> KEY = ResourceKey.createRegistryKey(loc("definitions"));
     public static final HusbandryDefinitions EMPTY = new HusbandryDefinitions(List.of(), Milk.EMPTY);
 
     public static final Codec<HusbandryDefinitions> CODEC = RecordCodecBuilder.create(instance ->
@@ -39,8 +40,12 @@ public record HusbandryDefinitions(List<Forage> forages, Milk milk) {
             HusbandryDefinitions::new
     );
 
+    public static Registry<HusbandryDefinitions> getAll(RegistryAccess registryAccess) {
+        return registryAccess.registryOrThrow(KEY);
+    }
+
     public static HusbandryDefinitions get(Entity entity) {
-        Optional<HusbandryDefinitions> definitions = entity.level().registryAccess().registryOrThrow(KEY).getOptional(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));
+        Optional<HusbandryDefinitions> definitions = getAll(entity.level().registryAccess()).getOptional(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));
         return definitions.orElse(EMPTY);
     }
 
@@ -177,5 +182,9 @@ public record HusbandryDefinitions(List<Forage> forages, Milk milk) {
                 ByteBufCodecs.INT, Milk::cooldown,
                 Milk::new
         );
+
+        public boolean isEmpty() {
+            return this.smallMilk == EMPTY.smallMilk && this.largeMilk == EMPTY.largeMilk && this.cooldown == 0;
+        }
     }
 }

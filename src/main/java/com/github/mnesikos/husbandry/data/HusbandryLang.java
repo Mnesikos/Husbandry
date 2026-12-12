@@ -48,5 +48,26 @@ public class HusbandryLang extends LanguageProvider {
         addBlock(HusbandryBlocks.INCUBATOR, "Incubator");
         addBlock(HusbandryBlocks.AUTO_GRABBER, "Auto Grabber");
         addBlock(HusbandryBlocks.AUTO_PETTER, "Auto Petter");
+
+        add("jei.husbandry.title.milking_category", "Milking");
+        add("jei.husbandry.title.foraging_category", "Foraging");
+        add("jei.husbandry.cooldown", "%s days");
+        add("jei.husbandry.cooldown.daily", "Daily");
+        add("jei.husbandry.affection.milk_sm", "0-5 ❤ affection required");
+        add("jei.husbandry.affection.milk_lg", "6+ ❤ affection required");
+        add("jei.husbandry.hover", "Hover items for info");
+        add("jei.husbandry.affection.range", "%s ❤ affection required");
+        add("jei.husbandry.affection.over", "%s+ ❤ affection required");
+        add("jei.husbandry.affection.at", "At %s ❤ affection");
+        add("jei.husbandry.affection.quality", "Affection raises quality");
+        add("jei.husbandry.chance", "%s%% chance");
+        add("jei.husbandry.pool", "Part of an item pool:");
+        add("jei.husbandry.pool.roll", " %s%% chance to roll the pool");
+        add("jei.husbandry.pool.select", " %s%% chance to be selected");
+
+        add("config.jade.plugin_husbandry.animal_info", "Husbandry Animal Info");
+        add("jade.husbandry.affection", "Affection:");
+        add("jade.husbandry.peckish", "Peckish");
+        add("jade.husbandry.hungry", "Hungry");
     }
 }

@@ -8,6 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
+import static com.github.mnesikos.husbandry.Husbandry.loc;
+
 public record AnimalFeed(int handFed, int troughFed) {
     public AnimalFeed(int handFed) {
         this(handFed, 0);
@@ -21,7 +23,7 @@ public record AnimalFeed(int handFed, int troughFed) {
     );
 
     public static final DataMapType<Item, AnimalFeed> ANIMAL_FEED = DataMapType.builder(
-            ResourceLocation.fromNamespaceAndPath(Husbandry.MOD_ID, "animal_feed"),
+            loc("animal_feed"),
             Registries.ITEM,
             AnimalFeed.CODEC
     ).build();
