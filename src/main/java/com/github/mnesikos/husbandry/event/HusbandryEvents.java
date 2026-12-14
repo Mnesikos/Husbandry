@@ -119,8 +119,8 @@ public class HusbandryEvents {
 
                 boolean lostProduce = mood < 64 && Math.random() < (double) mood / 64;
                 if (!lostProduce && !HusbandryDefinitions.get(target).forages().isEmpty()) {
-                    double dayLastDroppedSpecial = AnimalData.dayDataInit(day, target, HusbandryAttachmentTypes.DAY_DROPPED_SPECIAL);
-                    if (AnimalData.isNextDay(day, dayLastDroppedSpecial)) {
+                    double dayForaged = AnimalData.dayDataInit(day, target, HusbandryAttachmentTypes.DAY_FORAGED);
+                    if (AnimalData.isNextDay(day, dayForaged)) {
 //                    if (*//*stages.has("coopmaster") &&*//* (*//*plushieModifiers ? coopMasterAnimals.includes(data.type) :*//* target.getType().is(HusbandryTags.EntityTypes.COOPMASTER_BIRD))) golden egg
 //                    if (data.bff && stages.has("bff")) pristmatic shard
 //                    if (player && !player.isFake() && !stages.has("animal_fancy")) animal fancy
@@ -147,7 +147,7 @@ public class HusbandryEvents {
                                 }
                             }
                         }
-                        AnimalData.dropSpecial(day, target);
+                        AnimalData.dropForage(day, target);
                     }
                 }
             }

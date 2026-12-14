@@ -32,7 +32,7 @@ public class MilkingCategory implements IRecipeCategory<MilkingRecipe> {
     private final Component name;
 
     public MilkingCategory(IGuiHelper guiHelper) {
-        this.background = guiHelper.createDrawable(TEXTURE, 0, 0, 128, 58);
+        this.background = guiHelper.createDrawable(TEXTURE, 0, 0, 148, 58);
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(HusbandryItems.MILK_PAIL.get()));
         this.name = Component.translatable("jei.husbandry.title.milking_category");
     }

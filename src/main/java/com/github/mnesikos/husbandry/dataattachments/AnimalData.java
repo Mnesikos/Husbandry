@@ -164,8 +164,8 @@ public class AnimalData {
         Husbandry.LOGGER.debug("Increased Affection by: {} from milking", affectionIncrease);
     }
 
-    public static void dropSpecial(double day, Entity target) {
-        target.setData(HusbandryAttachmentTypes.DAY_DROPPED_SPECIAL, day);
+    public static void dropForage(double day, Entity target) {
+        target.setData(HusbandryAttachmentTypes.DAY_FORAGED, day);
     }
 
     private static int adjustAffection(int i, Entity target) {

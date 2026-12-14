@@ -33,7 +33,7 @@ public class HusbandryAttachmentTypes {
             .serialize(Codec.DOUBLE)
             .sync(StreamCodec.of(FriendlyByteBuf::writeDouble, FriendlyByteBuf::readDouble))
             .build());
-    public static final Supplier<AttachmentType<Double>> DAY_DROPPED_SPECIAL = REGISTRAR.register("day_dropped_special", () -> AttachmentType
+    public static final Supplier<AttachmentType<Double>> DAY_FORAGED = REGISTRAR.register("day_foraged", () -> AttachmentType
             .builder(() -> 0D)
             .serialize(Codec.DOUBLE)
             .sync(StreamCodec.of(FriendlyByteBuf::writeDouble, FriendlyByteBuf::readDouble))
