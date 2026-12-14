@@ -64,8 +64,7 @@ public class MilkPailItem extends Item {
                     }
                 }
                 return InteractionResult.CONSUME;
-            } else
-                target.setData(HusbandryAttachmentTypes.DAY_MILKED, day);
+            }
         }
         return InteractionResult.PASS;
     }
