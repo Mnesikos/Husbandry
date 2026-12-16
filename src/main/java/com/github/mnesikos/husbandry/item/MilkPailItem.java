@@ -31,7 +31,8 @@ public class MilkPailItem extends Item {
         if (target.getType().is(HusbandryTags.EntityTypes.MILKABLE) && !target.getType().is(HusbandryTags.EntityTypes.PET_ANIMAL)) {
             double day = Math.floor(((double) target.level().dayTime() / 24000) + 1);
             int mood = AnimalData.getMood(day, target);
-            if (canMilk(player, target, day, mood < 64 && Math.random() < (double) mood / 64)) {
+            boolean lostProduce = mood < 64 && Math.random() < (double) mood / 64;
+            if (canMilk(player, target, day, lostProduce)) {
                 if (target.level().isClientSide) return InteractionResult.SUCCESS;
                 int affectionIncrease = /*stages.has("animal_whisperer") || data.bribed ? 10 :*/ 5;
                 AnimalData.milk(day, affectionIncrease, target);
@@ -64,6 +65,8 @@ public class MilkPailItem extends Item {
                     }
                 }
                 return InteractionResult.CONSUME;
+            } else if (lostProduce) {
+                target.setData(HusbandryAttachmentTypes.DAY_MILKED, day);
             }
         }
         return InteractionResult.PASS;
