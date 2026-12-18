@@ -22,6 +22,8 @@ public class HusbandryLang extends LanguageProvider {
         add("husbandry.action.hungry", "%s is too hungry to produce milk!");
         add("husbandry.action.unhappy", "%s is too unhappy to produce milk!");
         add("husbandry.action.cooldown", "%s needs rest...");
+        add("husbandry.home.needs", "%s desperately needs a place to call home!");
+        add("husbandry.home.detach", "%s wandered too far from home...");
 
         addItem(HusbandryItems.MOOD_SCANNER, "Mood Scanner");
         addItem(HusbandryItems.FEED, "Feed");
@@ -41,13 +43,23 @@ public class HusbandryLang extends LanguageProvider {
         addItem(HusbandryItems.LARGE_WARPED_MILK, "Large Warped Milk");
         addItem(HusbandryItems.LARGE_EGG, "Large Egg");
 
-        addBlock(HusbandryBlocks.BARN_STATION, "Barn Station");
-        addBlock(HusbandryBlocks.COOP_STATION, "Coop Station");
+        addBlock(HusbandryBlocks.BARN_MANAGER, "Barn Manager");
+        addBlock(HusbandryBlocks.COOP_MANAGER, "Coop Manager");
         addBlock(HusbandryBlocks.TROUGH, "Trough");
         addBlock(HusbandryBlocks.DELUXE_TROUGH, "Deluxe Trough");
         addBlock(HusbandryBlocks.INCUBATOR, "Incubator");
         addBlock(HusbandryBlocks.AUTO_GRABBER, "Auto Grabber");
         addBlock(HusbandryBlocks.AUTO_PETTER, "Auto Petter");
+
+        add("gui.husbandry.animal_home.assign_animals", "Assign animals here");
+        add("gui.husbandry.animal_home.edit_name", "Edit name");
+        add("gui.husbandry.animal_home.none_assigned", "No animals assigned here!");
+        add("gui.husbandry.animal_home.assign_there", "Assign in the top left.");
+        add("gui.husbandry.animal_home.back", "Return to summary.");
+
+        add("gui.husbandry.assign_animals.back", "Back to summary");
+        add("gui.husbandry.assign_animals.none_nearby", "No unassigned animals nearby!");
+
 
         add("jei.husbandry.title.milking_category", "Milking");
         add("jei.husbandry.title.foraging_category", "Foraging");

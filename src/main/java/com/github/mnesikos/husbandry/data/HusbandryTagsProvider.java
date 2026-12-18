@@ -44,11 +44,19 @@ public class HusbandryTagsProvider {
         @Override
         protected void addTags(HolderLookup.Provider provider) {
             tag(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL).addTag(HusbandryTags.EntityTypes.MILKABLE);
-            tag(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL).addTag(HusbandryTags.EntityTypes.COOPMASTER_BIRD);
+            tag(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL).addTag(HusbandryTags.EntityTypes.BIRD);
             tag(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL).addTag(HusbandryTags.EntityTypes.TIER_TWO);
             tag(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL).addTag(HusbandryTags.EntityTypes.TIER_THREE);
             tag(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL).add(
                     EntityType.SNIFFER, EntityType.FROG, EntityType.BAT
+            );
+            tag(HusbandryTags.EntityTypes.COOP_ANIMAL).addTag(HusbandryTags.EntityTypes.BIRD);
+            tag(HusbandryTags.EntityTypes.COOP_ANIMAL).add(
+                    EntityType.RABBIT, EntityType.FROG, EntityType.BAT, EntityType.TURTLE
+            );
+            tag(HusbandryTags.EntityTypes.BARN_ANIMAL).addTag(HusbandryTags.EntityTypes.BIRD);
+            tag(HusbandryTags.EntityTypes.BARN_ANIMAL).add(
+                    EntityType.COW, EntityType.PIG, EntityType.PANDA, EntityType.MOOSHROOM, EntityType.GOAT, EntityType.SHEEP, EntityType.SQUID, EntityType.GLOW_SQUID
             );
             tag(HusbandryTags.EntityTypes.TIER_TWO).add(
                     EntityType.PIG, EntityType.PANDA, EntityType.MOOSHROOM, EntityType.RABBIT, EntityType.TURTLE
@@ -59,7 +67,7 @@ public class HusbandryTagsProvider {
             tag(HusbandryTags.EntityTypes.MILKABLE).add(
                     EntityType.COW, EntityType.GOAT, EntityType.SHEEP, EntityType.MOOSHROOM, EntityType.SQUID, EntityType.GLOW_SQUID
             );
-            tag(HusbandryTags.EntityTypes.COOPMASTER_BIRD).add(
+            tag(HusbandryTags.EntityTypes.BIRD).add(
                     EntityType.CHICKEN
             );
             tag(HusbandryTags.EntityTypes.PET_ANIMAL).add(

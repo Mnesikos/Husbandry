@@ -1,6 +1,7 @@
 package com.github.mnesikos.husbandry.event;
 
 import com.github.mnesikos.husbandry.Husbandry;
+import com.github.mnesikos.husbandry.blockentities.AnimalHomeBlockEntity;
 import com.github.mnesikos.husbandry.dataattachments.AnimalData;
 import com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes;
 import com.github.mnesikos.husbandry.item.AnimalFeed;
@@ -11,6 +12,7 @@ import com.github.mnesikos.husbandry.modevents.AnimalPetEvent;
 import com.github.mnesikos.husbandry.resources.HusbandryDefinitions;
 import com.github.mnesikos.husbandry.tags.HusbandryTags;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,6 +36,8 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes.HOME;
+
 @EventBusSubscriber(modid = Husbandry.MOD_ID)
 public class HusbandryEvents {
     @SubscribeEvent
@@ -54,7 +58,13 @@ public class HusbandryEvents {
             player.swing(event.getHand());
             int hearts = (Math.min(affection, 1000)) / 100;
             if (hearts < 0) hearts = 0;
-
+            if (target.hasData(HOME)) {
+                hearts = Math.min(hearts, 3);
+                validateHome((ServerLevel) event.getLevel(), player, target, target.getData(HOME));
+            } else if (hearts >= 3) {
+                // TODO: Figure out a better place for this
+                player.displayClientMessage(Component.translatable("husbandry.home.needs", target.getName()).withStyle(ChatFormatting.RED), true);
+            }
             if (AnimalData.isNextDay(day, dayLastPet)) {
                 AnimalData.pet(day, getAffectionIncrease(target, hungry), target);
                 ParticleOptions particleoptions = (/*!data.clockwork && player.isFake()) ||*/ hungry) ? ParticleTypes.ANGRY_VILLAGER : ParticleTypes.HEART;
@@ -114,6 +124,7 @@ public class HusbandryEvents {
                         }
                         itemStack.consume(1, player);
                         player.getCooldowns().addCooldown(itemStack.getItem(), 10);
+                        player.swing(InteractionHand.MAIN_HAND);
                     }
                 }
 
@@ -152,6 +163,24 @@ public class HusbandryEvents {
                 }
             }
             Husbandry.LOGGER.debug("Current affection {}, mood {} for {} at {}.", target.getData(HusbandryAttachmentTypes.AFFECTION), target.getData(HusbandryAttachmentTypes.MOOD), target.getName().getString(), target.blockPosition());
+        }
+    }
+
+    private static void validateHome(ServerLevel level, Player player, Entity target, BlockPos homePos) {
+        boolean detatch = false;
+        if (level.isLoaded(homePos)) {
+            if (level.getBlockEntity(homePos) instanceof AnimalHomeBlockEntity animalHomeBlockEntity) {
+                if (!animalHomeBlockEntity.getIsAssignedHere(target.getUUID())) detatch = true;
+            } else {
+                detatch = true;
+            }
+        } else {
+            detatch = true;
+        }
+
+        if (detatch) {
+            target.removeData(HOME);
+            player.sendSystemMessage(Component.translatable("husbandry.home.detach", target.getName()).withStyle(ChatFormatting.RED));
         }
     }
 

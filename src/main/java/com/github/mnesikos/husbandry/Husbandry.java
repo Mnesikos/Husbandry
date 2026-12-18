@@ -1,8 +1,10 @@
 package com.github.mnesikos.husbandry;
 
 import com.github.mnesikos.husbandry.block.HusbandryBlocks;
+import com.github.mnesikos.husbandry.blockentities.HusbandryBlockEntities;
 import com.github.mnesikos.husbandry.data.*;
 import com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes;
+import com.github.mnesikos.husbandry.gui.HusbandryMenus;
 import com.github.mnesikos.husbandry.item.HusbandryItems;
 import com.github.mnesikos.husbandry.resources.HusbandryDefinitions;
 import com.mojang.logging.LogUtils;
@@ -49,7 +51,9 @@ public class Husbandry {
 
         HusbandryAttachmentTypes.REGISTRAR.register(modEventBus);
         HusbandryBlocks.REGISTRAR.register(modEventBus);
+        HusbandryBlockEntities.REGISTRAR.register(modEventBus);
         HusbandryItems.REGISTRAR.register(modEventBus);
+        HusbandryMenus.REGISTRAR.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);

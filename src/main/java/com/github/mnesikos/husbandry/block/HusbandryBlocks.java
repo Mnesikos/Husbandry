@@ -12,8 +12,8 @@ import java.util.function.Supplier;
 public class HusbandryBlocks {
     public static final DeferredRegister.Blocks REGISTRAR = DeferredRegister.createBlocks(Husbandry.MOD_ID);
 
-    public static final DeferredBlock<Block> BARN_STATION = registerWithItem("barn_station", () -> new Block(BlockBehaviour.Properties.of()));
-    public static final DeferredBlock<Block> COOP_STATION = registerWithItem("coop_station", () -> new Block(BlockBehaviour.Properties.of()));
+    public static final DeferredBlock<Block> BARN_MANAGER = registerWithItem("barn_manager", () -> new AnimalHomeBlock(BlockBehaviour.Properties.of()));
+    public static final DeferredBlock<Block> COOP_MANAGER = registerWithItem("coop_manager", () -> new AnimalHomeBlock(BlockBehaviour.Properties.of()));
     public static final DeferredBlock<Block> TROUGH = registerWithItem("trough", () -> new Block(BlockBehaviour.Properties.of()));
     public static final DeferredBlock<Block> DELUXE_TROUGH = registerWithItem("deluxe_trough", () -> new Block(BlockBehaviour.Properties.of()));
     public static final DeferredBlock<Block> INCUBATOR = registerWithItem("incubator", () -> new Block(BlockBehaviour.Properties.of()));

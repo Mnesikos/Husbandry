@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "husbandry:coop_station"
+          "name": "husbandry:coop_manager"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "husbandry:blocks/coop_station"
+  "random_sequence": "husbandry:blocks/coop_manager"
 }

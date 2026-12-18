@@ -2,7 +2,6 @@ package com.github.mnesikos.husbandry.item;
 
 import com.github.mnesikos.husbandry.dataattachments.AnimalData;
 import com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes;
-import com.github.mnesikos.husbandry.modevents.AnimalForagedEvent;
 import com.github.mnesikos.husbandry.modevents.AnimalMilkedEvent;
 import com.github.mnesikos.husbandry.resources.HusbandryDefinitions;
 import com.github.mnesikos.husbandry.tags.HusbandryTags;
@@ -21,6 +20,8 @@ import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.Objects;
 
+import static com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes.HOME;
+
 public class MilkPailItem extends Item {
     public MilkPailItem(Properties properties) {
         super(properties);
@@ -38,6 +39,7 @@ public class MilkPailItem extends Item {
                 AnimalData.milk(day, affectionIncrease, target);
                 int affection = target.getData(HusbandryAttachmentTypes.AFFECTION);
                 int hearts = (Math.min(affection, 1000)) / 100;
+                if (target.hasData(HOME)) hearts = Math.min(hearts, 3);
 //                int quality = 0;
                 /*if (mood >= 160) {
                     quality = getHusbandryQuality(hearts, mood, true);

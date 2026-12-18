@@ -64,7 +64,7 @@ public record HusbandryDefinitions(List<Forage> forages, Milk milk) {
     public ItemStack getMilk(int hearts) {
         boolean large = hearts > 5 /*&& Math.random() < (mood + hearts * 10) / 256*/;
         ItemStack stack = large ? milk.largeMilk : milk.smallMilk;
-        stack.setCount((/*stages.has("shepherd") ? 2 :*/ 1) * /*crackerBonus **/(/*plushieDoubleDrops ? 2 :*/ 1));
+        stack.setCount(/*stages.has("shepherd") ? 2 :*//*crackerBonus **//*plushieDoubleDrops ? 2 :*/1);
         return stack.copy();
     }
 

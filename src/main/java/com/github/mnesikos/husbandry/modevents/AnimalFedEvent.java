@@ -1,8 +1,8 @@
 package com.github.mnesikos.husbandry.modevents;
 
-import net.neoforged.bus.api.Event;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.ICancellableEvent;
 
 public class AnimalFedEvent extends Event implements ICancellableEvent {

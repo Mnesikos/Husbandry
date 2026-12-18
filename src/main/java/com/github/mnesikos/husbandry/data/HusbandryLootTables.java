@@ -15,8 +15,8 @@ public class HusbandryLootTables extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(HusbandryBlocks.BARN_STATION.get());
-        dropSelf(HusbandryBlocks.COOP_STATION.get());
+        dropSelf(HusbandryBlocks.BARN_MANAGER.get());
+        dropSelf(HusbandryBlocks.COOP_MANAGER.get());
         dropSelf(HusbandryBlocks.TROUGH.get());
         dropSelf(HusbandryBlocks.DELUXE_TROUGH.get());
         dropSelf(HusbandryBlocks.INCUBATOR.get());

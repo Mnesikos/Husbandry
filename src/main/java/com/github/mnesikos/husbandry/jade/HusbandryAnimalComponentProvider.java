@@ -8,12 +8,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 
+import static com.github.mnesikos.husbandry.dataattachments.HusbandryAttachmentTypes.HOME;
 import static com.github.mnesikos.husbandry.jade.HusbandryInfoPlugin.UID;
 
 
@@ -35,7 +37,7 @@ public enum HusbandryAnimalComponentProvider implements IEntityComponentProvider
             int hearts = (Math.min(entityAccessor.getServerData().getInt("affection"), 1000)) / 100;
             if (hearts < 0) hearts = 0;
 
-            int maxHearts = 10;
+            int maxHearts = entityAccessor.getServerData().getBoolean("has_home") ? 10 : 3;
             MutableComponent filledHearts = Component.literal(hearts > 0 ? "❤".repeat(Math.min(hearts, maxHearts)) : "").withStyle(ChatFormatting.RED);
             MutableComponent emptyHearts = Component.literal(hearts < maxHearts ? "❤".repeat(maxHearts - hearts) : "").withStyle(ChatFormatting.BLACK);
             iTooltip.add(Component.literal("").append(filledHearts).append(emptyHearts));
@@ -45,11 +47,13 @@ public enum HusbandryAnimalComponentProvider implements IEntityComponentProvider
 
     @Override
     public void appendServerData(CompoundTag data, EntityAccessor entityAccessor) {
-        if (entityAccessor.getEntity().getType().is(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL)) {
-            data.putInt("affection", entityAccessor.getEntity().getData(HusbandryAttachmentTypes.AFFECTION));
+        Entity entity = entityAccessor.getEntity();
+        if (entity.getType().is(HusbandryTags.EntityTypes.HUSBANDRY_ANIMAL)) {
+            data.putInt("affection", entity.getData(HusbandryAttachmentTypes.AFFECTION));
             double day = Math.floor(((double) entityAccessor.getLevel().dayTime() / 24000) + 1);
-            data.putBoolean("peckish", AnimalData.isPeckish(day, entityAccessor.getEntity()));
-            data.putBoolean("hungry", AnimalData.isHungry(day, entityAccessor.getEntity()));
+            data.putBoolean("peckish", AnimalData.isPeckish(day, entity));
+            data.putBoolean("hungry", AnimalData.isHungry(day, entity));
+            data.putBoolean("has_home", entity.hasData(HOME));
         }
     }
 

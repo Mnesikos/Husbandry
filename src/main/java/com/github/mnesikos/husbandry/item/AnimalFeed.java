@@ -1,10 +1,8 @@
 package com.github.mnesikos.husbandry.item;
 
-import com.github.mnesikos.husbandry.Husbandry;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 

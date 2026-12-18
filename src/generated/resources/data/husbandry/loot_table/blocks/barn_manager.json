@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "husbandry:barn_station"
+          "name": "husbandry:barn_manager"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "husbandry:blocks/barn_station"
+  "random_sequence": "husbandry:blocks/barn_manager"
 }

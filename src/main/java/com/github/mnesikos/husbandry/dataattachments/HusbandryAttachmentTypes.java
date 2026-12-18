@@ -2,6 +2,7 @@ package com.github.mnesikos.husbandry.dataattachments;
 
 import com.github.mnesikos.husbandry.Husbandry;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -57,5 +58,10 @@ public class HusbandryAttachmentTypes {
             .builder(() -> 0D)
             .serialize(Codec.DOUBLE)
             .sync(StreamCodec.of(FriendlyByteBuf::writeDouble, FriendlyByteBuf::readDouble))
+            .build());
+    public static final Supplier<AttachmentType<BlockPos>> HOME = REGISTRAR.register("home", () -> AttachmentType
+            .builder(() -> BlockPos.ZERO)
+            .serialize(BlockPos.CODEC)
+            .sync(BlockPos.STREAM_CODEC)
             .build());
 }
