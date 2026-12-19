@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,deluxe=false": {
+      "model": "husbandry:block/coop_manager",
+      "y": 90
+    },
+    "facing=north,deluxe=false": {
+      "model": "husbandry:block/coop_manager"
+    },
+    "facing=south,deluxe=false": {
+      "model": "husbandry:block/coop_manager",
+      "y": 180
+    },
+    "facing=west,deluxe=false": {
+      "model": "husbandry:block/coop_manager",
+      "y": 270
+    },
+    "facing=east,deluxe=true": {
+      "model": "husbandry:block/coop_manager",
+      "y": 90
+    },
+    "facing=north,deluxe=true": {
+      "model": "husbandry:block/coop_manager"
+    },
+    "facing=south,deluxe=true": {
+      "model": "husbandry:block/coop_manager",
+      "y": 180
+    },
+    "facing=west,deluxe=true": {
+      "model": "husbandry:block/coop_manager",
+      "y": 270
+    }
+  }
+}

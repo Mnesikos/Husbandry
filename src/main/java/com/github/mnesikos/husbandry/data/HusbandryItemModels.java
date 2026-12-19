@@ -1,6 +1,7 @@
 package com.github.mnesikos.husbandry.data;
 
 import com.github.mnesikos.husbandry.Husbandry;
+import com.github.mnesikos.husbandry.block.HusbandryBlocks;
 import com.github.mnesikos.husbandry.item.HusbandryItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,has_food=false": {
+      "model": "husbandry:block/trough",
+      "y": 90
+    },
+    "facing=north,has_food=false": {
+      "model": "husbandry:block/trough"
+    },
+    "facing=south,has_food=false": {
+      "model": "husbandry:block/trough",
+      "y": 180
+    },
+    "facing=west,has_food=false": {
+      "model": "husbandry:block/trough",
+      "y": 270
+    },
+    "facing=east,has_food=true": {
+      "model": "husbandry:block/trough_filled",
+      "y": 90
+    },
+    "facing=north,has_food=true": {
+      "model": "husbandry:block/trough_filled"
+    },
+    "facing=south,has_food=true": {
+      "model": "husbandry:block/trough_filled",
+      "y": 180
+    },
+    "facing=west,has_food=true": {
+      "model": "husbandry:block/trough_filled",
+      "y": 270
+    }
+  }
+}
